@@ -1,0 +1,97 @@
+.counter-container {
+    background: #fff;
+    border-radius: 16px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+.counter-container h2 {
+    color: #333;
+    margin-bottom: 25px;
+    font-size: 22px;
+}
+
+.counter-display {
+    font-size: 72px;
+    font-weight: 700;
+    margin: 20px 0;
+    transition: color 0.3s;
+}
+
+.step-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.step-control label {
+    color: #666;
+    font-size: 14px;
+}
+
+.step-control input {
+    width: 70px;
+    padding: 8px 12px;
+    border: 1.5px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    text-align: center;
+    outline: none;
+    font-family: 'Inter', sans-serif;
+}
+
+.step-control input:focus {
+    border-color: #667eea;
+}
+
+.counter-buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.btn {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+    font-family: 'Inter', sans-serif;
+}
+
+.btn:active {
+    transform: scale(0.96);
+}
+
+.btn-increment {
+    background: #2ecc71;
+    color: #fff;
+}
+
+.btn-decrement {
+    background: #e74c3c;
+    color: #fff;
+}
+
+.btn-reset {
+    background: #95a5a6;
+    color: #fff;
+}
+
+.counter-info {
+    margin-top: 15px;
+}
+
+.counter-info p {
+    color: #999;
+    font-size: 13px;
+    margin: 4px 0;
+}

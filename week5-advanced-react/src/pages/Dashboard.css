@@ -1,0 +1,129 @@
+.dashboard-empty {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.dashboard-empty h2 {
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.dashboard-empty p {
+    color: #999;
+    margin-bottom: 20px;
+}
+
+.login-link {
+    display: inline-block;
+    padding: 12px 28px;
+    background: #667eea;
+    color: #fff;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.dashboard {
+    padding: 10px 0;
+}
+
+.dashboard-header {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #fff;
+    padding: 30px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+}
+
+.dashboard-header h2 {
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.dashboard-header p {
+    opacity: 0.8;
+    font-size: 14px;
+}
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 22px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.stat-value {
+    font-size: 32px;
+    font-weight: 700;
+    color: #667eea;
+    margin-bottom: 4px;
+}
+
+.stat-label {
+    color: #999;
+    font-size: 13px;
+}
+
+.recent-activity {
+    background: #fff;
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.recent-activity h3 {
+    color: #333;
+    margin-bottom: 18px;
+    font-size: 18px;
+}
+
+.activity-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.activity-item:last-child {
+    border-bottom: none;
+}
+
+.activity-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.activity-dot.green {
+    background: #2ecc71;
+}
+
+.activity-dot.blue {
+    background: #667eea;
+}
+
+.activity-dot.yellow {
+    background: #f39c12;
+}
+
+.activity-item p {
+    flex: 1;
+    color: #555;
+    font-size: 14px;
+}
+
+.activity-time {
+    color: #bbb;
+    font-size: 12px;
+    flex-shrink: 0;
+}

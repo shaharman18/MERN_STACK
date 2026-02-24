@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #1a1a2e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .calculator {
+            background: #16213e;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            width: 320px;
+        }
+
+        .display {
+            background: #0f3460;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: right;
+            margin-bottom: 20px;
+        }
+
+        .display .previous {
+            color: #8899aa;
+            font-size: 14px;
+            min-height: 20px;
+        }
+
+        .display .current {
+            color: #fff;
+            font-size: 32px;
+            font-weight: 600;
+            word-break: break-all;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .buttons button {
+            padding: 18px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: transform 0.1s, background 0.2s;
+        }
+
+        .buttons button:active {
+            transform: scale(0.95);
+        }
+
+        .btn-number {
+            background: #1a1a40;
+            color: #fff;
+        }
+
+        .btn-number:hover {
+            background: #2a2a50;
+        }
+
+        .btn-operator {
+            background: #e94560;
+            color: #fff;
+        }
+
+        .btn-operator:hover {
+            background: #ff6b81;
+        }
+
+        .btn-clear {
+            background: #533483;
+            color: #fff;
+        }
+
+        .btn-clear:hover {
+            background: #6b44a0;
+        }
+
+        .btn-equals {
+            background: #0f3460;
+            color: #fff;
+            grid-column: span 2;
+        }
+
+        .btn-equals:hover {
+            background: #1a4a7a;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="calculator">
+        <div class="display">
+            <div class="previous" id="previousDisplay"></div>
+            <div class="current" id="currentDisplay">0</div>
+        </div>
+        <div class="buttons">
+            <button class="btn-clear" onclick="clearAll()">AC</button>
+            <button class="btn-clear" onclick="deleteLast()">DEL</button>
+            <button class="btn-operator" onclick="appendOperator('%')">%</button>
+            <button class="btn-operator" onclick="appendOperator('/')">/</button>
+            <button class="btn-number" onclick="appendNumber('7')">7</button>
+            <button class="btn-number" onclick="appendNumber('8')">8</button>
+            <button class="btn-number" onclick="appendNumber('9')">9</button>
+            <button class="btn-operator" onclick="appendOperator('*')">×</button>
+            <button class="btn-number" onclick="appendNumber('4')">4</button>
+            <button class="btn-number" onclick="appendNumber('5')">5</button>
+            <button class="btn-number" onclick="appendNumber('6')">6</button>
+            <button class="btn-operator" onclick="appendOperator('-')">-</button>
+            <button class="btn-number" onclick="appendNumber('1')">1</button>
+            <button class="btn-number" onclick="appendNumber('2')">2</button>
+            <button class="btn-number" onclick="appendNumber('3')">3</button>
+            <button class="btn-operator" onclick="appendOperator('+')">+</button>
+            <button class="btn-number" onclick="appendNumber('0')">0</button>
+            <button class="btn-number" onclick="appendNumber('.')">.</button>
+            <button class="btn-equals" onclick="calculate()">=</button>
+        </div>
+    </div>
+
+    <script>
+        var currentDisplay = document.getElementById("currentDisplay");
+        var previousDisplay = document.getElementById("previousDisplay");
+        var currentValue = "0";
+        var previousValue = "";
+        var operator = null;
+        var shouldReset = false;
+
+        function appendNumber(num) {
+            if (currentValue === "0" && num !== ".") {
+                currentValue = num;
+            } else if (shouldReset) {
+                currentValue = num;
+                shouldReset = false;
+            } else {
+                if (num === "." && currentValue.includes(".")) return;
+                currentValue += num;
+            }
+            currentDisplay.textContent = currentValue;
+        }
+
+        function appendOperator(op) {
+            if (operator !== null && !shouldReset) {
+                calculate();
+            }
+            previousValue = currentValue;
+            operator = op;
+            previousDisplay.textContent = previousValue + " " + op;
+            shouldReset = true;
+        }
+
+        function calculate() {
+            if (operator === null || shouldReset) return;
+            var prev = parseFloat(previousValue);
+            var curr = parseFloat(currentValue);
+            var result;
+
+            if (operator === "+") result = prev + curr;
+            else if (operator === "-") result = prev - curr;
+            else if (operator === "*") result = prev * curr;
+            else if (operator === "/") {
+                if (curr === 0) {
+                    currentDisplay.textContent = "Error";
+                    currentValue = "0";
+                    previousValue = "";
+                    operator = null;
+                    previousDisplay.textContent = "";
+                    return;
+                }
+                result = prev / curr;
+            }
+            else if (operator === "%") result = prev % curr;
+
+            currentValue = result.toString();
+            currentDisplay.textContent = currentValue;
+            previousDisplay.textContent = "";
+            operator = null;
+            shouldReset = true;
+        }
+
+        function clearAll() {
+            currentValue = "0";
+            previousValue = "";
+            operator = null;
+            shouldReset = false;
+            currentDisplay.textContent = "0";
+            previousDisplay.textContent = "";
+        }
+
+        function deleteLast() {
+            if (currentValue.length === 1 || currentValue === "0") {
+                currentValue = "0";
+            } else {
+                currentValue = currentValue.slice(0, -1);
+            }
+            currentDisplay.textContent = currentValue;
+        }
+    </script>
+</body>
+
+</html>

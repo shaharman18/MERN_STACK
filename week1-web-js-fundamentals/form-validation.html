@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .form-container {
+            background: #fff;
+            padding: 35px 30px;
+            border-radius: 12px;
+            width: 400px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: border 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #667eea;
+        }
+
+        .form-group input.error {
+            border-color: #e74c3c;
+        }
+
+        .form-group input.success {
+            border-color: #2ecc71;
+        }
+
+        .error-msg {
+            color: #e74c3c;
+            font-size: 12px;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .btn-submit:hover {
+            opacity: 0.9;
+        }
+
+        .success-msg {
+            text-align: center;
+            color: #2ecc71;
+            font-weight: 600;
+            margin-top: 15px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="form-container">
+        <h2>Registration Form</h2>
+        <form id="registrationForm" onsubmit="return validateForm()">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" placeholder="Enter your name">
+                <div class="error-msg" id="nameError">Name must be at least 3 characters</div>
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="text" id="email" placeholder="Enter your email">
+                <div class="error-msg" id="emailError">Please enter a valid email</div>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="text" id="phone" placeholder="Enter 10-digit phone number">
+                <div class="error-msg" id="phoneError">Phone number must be 10 digits</div>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Min 6 characters">
+                <div class="error-msg" id="passwordError">Password must be at least 6 characters</div>
+            </div>
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" placeholder="Re-enter password">
+                <div class="error-msg" id="confirmError">Passwords do not match</div>
+            </div>
+            <button type="submit" class="btn-submit">Submit</button>
+            <div class="success-msg" id="successMsg">Form submitted successfully!</div>
+        </form>
+    </div>
+
+    <script>
+        function showError(inputId, errorId) {
+            document.getElementById(inputId).classList.add("error");
+            document.getElementById(inputId).classList.remove("success");
+            document.getElementById(errorId).style.display = "block";
+        }
+
+        function showSuccess(inputId, errorId) {
+            document.getElementById(inputId).classList.remove("error");
+            document.getElementById(inputId).classList.add("success");
+            document.getElementById(errorId).style.display = "none";
+        }
+
+        function validateForm() {
+            var name = document.getElementById("name").value.trim();
+            var email = document.getElementById("email").value.trim();
+            var phone = document.getElementById("phone").value.trim();
+            var password = document.getElementById("password").value;
+            var confirmPassword = document.getElementById("confirmPassword").value;
+
+            var isValid = true;
+
+            if (name.length < 3) {
+                showError("name", "nameError");
+                isValid = false;
+            } else {
+                showSuccess("name", "nameError");
+            }
+
+            var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(email)) {
+                showError("email", "emailError");
+                isValid = false;
+            } else {
+                showSuccess("email", "emailError");
+            }
+
+            var phonePattern = /^[0-9]{10}$/;
+            if (!phonePattern.test(phone)) {
+                showError("phone", "phoneError");
+                isValid = false;
+            } else {
+                showSuccess("phone", "phoneError");
+            }
+
+            if (password.length < 6) {
+                showError("password", "passwordError");
+                isValid = false;
+            } else {
+                showSuccess("password", "passwordError");
+            }
+
+            if (password !== confirmPassword || confirmPassword === "") {
+                showError("confirmPassword", "confirmError");
+                isValid = false;
+            } else {
+                showSuccess("confirmPassword", "confirmError");
+            }
+
+            if (isValid) {
+                document.getElementById("successMsg").style.display = "block";
+                setTimeout(function () {
+                    document.getElementById("registrationForm").reset();
+                    document.getElementById("successMsg").style.display = "none";
+                    var inputs = document.querySelectorAll("input");
+                    inputs.forEach(function (input) {
+                        input.classList.remove("success");
+                    });
+                }, 2000);
+            }
+
+            return false;
+        }
+    </script>
+</body>
+
+</html>

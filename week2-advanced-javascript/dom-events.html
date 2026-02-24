@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Manipulation Practice</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f0f2f5;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .section {
+            background: #fff;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .section h3 {
+            margin-bottom: 15px;
+            color: #444;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 5px;
+            transition: opacity 0.2s;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: #fff;
+        }
+
+        .btn-danger {
+            background: #e74c3c;
+            color: #fff;
+        }
+
+        .btn-success {
+            background: #2ecc71;
+            color: #fff;
+        }
+
+        .btn-warning {
+            background: #f39c12;
+            color: #fff;
+        }
+
+        #colorBox {
+            width: 200px;
+            height: 200px;
+            background: #667eea;
+            border-radius: 10px;
+            margin: 15px 0;
+            transition: background 0.3s;
+        }
+
+        #textOutput {
+            font-size: 18px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-top: 10px;
+            min-height: 50px;
+        }
+
+        .item-list {
+            list-style: none;
+            margin-top: 10px;
+        }
+
+        .item-list li {
+            padding: 10px 15px;
+            background: #f8f9fa;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .item-list li .remove-btn {
+            padding: 5px 12px;
+            font-size: 12px;
+        }
+
+        input[type="text"] {
+            padding: 10px 14px;
+            border: 1.5px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            width: 250px;
+            margin-right: 10px;
+        }
+
+        .counter-display {
+            font-size: 48px;
+            font-weight: 700;
+            text-align: center;
+            color: #333;
+            margin: 15px 0;
+        }
+
+        .counter-buttons {
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>DOM Manipulation & Events</h1>
+
+    <div class="section">
+        <h3>1. Change Background Color</h3>
+        <div id="colorBox"></div>
+        <button class="btn-primary" onclick="changeColor('#e74c3c')">Red</button>
+        <button class="btn-success" onclick="changeColor('#2ecc71')">Green</button>
+        <button class="btn-warning" onclick="changeColor('#f39c12')">Yellow</button>
+        <button class="btn-primary" onclick="changeColor('#667eea')">Blue</button>
+    </div>
+
+    <div class="section">
+        <h3>2. Text Manipulation</h3>
+        <button class="btn-primary" onclick="changeText()">Change Text</button>
+        <button class="btn-danger" onclick="clearText()">Clear Text</button>
+        <button class="btn-success" onclick="addTimestamp()">Add Timestamp</button>
+        <div id="textOutput">Click the buttons to see changes here</div>
+    </div>
+
+    <div class="section">
+        <h3>3. Dynamic List</h3>
+        <input type="text" id="itemInput" placeholder="Enter an item">
+        <button class="btn-primary" onclick="addItem()">Add Item</button>
+        <ul class="item-list" id="itemList"></ul>
+    </div>
+
+    <div class="section">
+        <h3>4. Counter</h3>
+        <div class="counter-display" id="counterValue">0</div>
+        <div class="counter-buttons">
+            <button class="btn-danger" onclick="updateCounter(-1)">- Decrease</button>
+            <button class="btn-warning" onclick="resetCounter()">Reset</button>
+            <button class="btn-success" onclick="updateCounter(1)">+ Increase</button>
+        </div>
+    </div>
+
+    <script>
+        function changeColor(color) {
+            document.getElementById("colorBox").style.background = color;
+        }
+
+        function changeText() {
+            document.getElementById("textOutput").textContent = "Text has been changed using DOM manipulation!";
+        }
+
+        function clearText() {
+            document.getElementById("textOutput").textContent = "";
+        }
+
+        function addTimestamp() {
+            const now = new Date();
+            document.getElementById("textOutput").textContent = "Current time: " + now.toLocaleString();
+        }
+
+        function addItem() {
+            const input = document.getElementById("itemInput");
+            const value = input.value.trim();
+
+            if (value === "") {
+                alert("Please enter an item");
+                return;
+            }
+
+            const li = document.createElement("li");
+            li.innerHTML = `
+                <span>${value}</span>
+                <button class="btn-danger remove-btn" onclick="removeItem(this)">Remove</button>
+            `;
+            document.getElementById("itemList").appendChild(li);
+            input.value = "";
+            input.focus();
+        }
+
+        function removeItem(btn) {
+            btn.parentElement.remove();
+        }
+
+        let counter = 0;
+
+        function updateCounter(val) {
+            counter += val;
+            document.getElementById("counterValue").textContent = counter;
+        }
+
+        function resetCounter() {
+            counter = 0;
+            document.getElementById("counterValue").textContent = counter;
+        }
+
+        document.getElementById("itemInput").addEventListener("keypress", function (e) {
+            if (e.key === "Enter") {
+                addItem();
+            }
+        });
+    </script>
+</body>
+
+</html>
