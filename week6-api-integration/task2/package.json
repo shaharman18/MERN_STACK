@@ -1,0 +1,13 @@
+{
+    "name": "week7-nodejs",
+    "version": "1.0.0",
+    "description": "Week 7 - Node.js fundamentals: architecture, event loop, file system, npm",
+    "main": "index.js",
+    "scripts": {
+        "start": "node index.js",
+        "read-file": "node scripts/fileReader.js",
+        "write-file": "node scripts/fileWriter.js",
+        "event-loop": "node scripts/eventLoop.js"
+    },
+    "dependencies": {}
+}

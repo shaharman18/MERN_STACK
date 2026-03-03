@@ -1,0 +1,13 @@
+Week 7 - Node.js File System Practice
+=======================================
+Generated on: 3/3/2026, 1:04:48 PM
+
+This file was created by Node.js using the fs.writeFile method.
+The fs module is a built-in Node.js module for working with files.
+
+Key learning:
+- fs.writeFile creates or overwrites a file
+- fs.appendFile adds content to an existing file
+- Always use path.join for cross-platform file paths
+
+Appended line using fs.appendFile

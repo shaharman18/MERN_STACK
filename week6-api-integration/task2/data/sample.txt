@@ -1,0 +1,13 @@
+This is a sample text file used for Node.js file system practice.
+
+Node.js file system module (fs) allows you to work with the file system on your computer.
+
+Key operations:
+- readFile  : reads the contents of a file
+- writeFile : writes data to a file (creates file if it doesn't exist)
+- appendFile: appends data to an existing file
+- unlink    : deletes a file
+- readdir   : reads the contents of a directory
+
+The fs module uses callbacks, promises, or synchronous methods.
+Always handle errors when working with the file system.
